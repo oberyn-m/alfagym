@@ -72,6 +72,7 @@ alfa-gym/
 │   ├── workout1-6.jpg
 │   ├── trainer1-4.jpg
 │   ├── diet1-6.jpg
+│   ├── hero.jpg e sobre.jpg (Unsplash)
 │   ├── menubar.jpg
 │   └── close.png
 └── README.md               # Este arquivo
