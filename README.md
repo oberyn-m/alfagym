@@ -37,16 +37,27 @@ const CONFIG = {
 
 Enquanto os campos estiverem vazios, os botões de WhatsApp ficam ocultos e o formulário avisa que está indisponível.
 
-### 3. Abrir o site
+### 3. Planos, endereço, horários e redes sociais
+
+Ficam em `dados.json` e são editados pelo [Pages CMS](https://app.pagescms.org), sem mexer em código:
+
+1. Entre com o GitHub e instale o app do Pages CMS só neste repositório
+2. Abra o projeto e edite **Informações da academia**
+3. Em **Collaborators**, convide os gestores por e-mail (não precisam de conta no GitHub)
+
+Cada alteração salva vira um commit, e a Vercel publica em seguida. Campos do painel são definidos em `.pages.yml`.
+
+O que estiver vazio não aparece no site. Enquanto **Dados ilustrativos** estiver ligado, as seções mostram um aviso; desligue ao preencher os dados reais.
+
+### 4. Abrir o site
 
 Como este é um site estático, você pode simplesmente:
 
-- Abrir o arquivo `index.html` diretamente no navegador
-- Ou usar um servidor local (recomendado):
+- Usar um servidor local, com o comando abaixo (recomendado)
+- Ou abrir o `index.html` direto no navegador (planos, endereço, horários e redes não aparecem assim)
 
 ```bash
-# Com Live Server no VS Code
-# Instale a extensão "Live Server" e clique em "Go Live"
+python3 -m http.server 8000
 ```
 
 Depois acesse: `http://localhost:8000`
@@ -67,6 +78,9 @@ alfa-gym/
 ├── index.html              # Arquivo HTML principal
 ├── style.css               # Estilos CSS
 ├── script.js               # JavaScript
+├── dados.json              # Planos, endereço, horários e redes (editado pelo painel)
+├── dados.js                # Mostra o dados.json no site
+├── .pages.yml              # Campos do painel (Pages CMS)
 ├── config.js               # Contatos (e-mail e WhatsApp)
 ├── images/                 # Imagens do projeto
 │   ├── workout1-6.jpg

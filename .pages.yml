@@ -1,0 +1,48 @@
+# Painel dos gestores (https://app.pagescms.org). Só o dados.json é editável por aqui.
+content:
+  - name: dados
+    label: Informações da academia
+    type: file
+    path: dados.json
+    fields:
+      - name: ilustrativo
+        label: Dados ilustrativos
+        description: Deixe ligado enquanto as informações forem de exemplo. Mostra um aviso no site.
+        type: boolean
+      - name: planos
+        label: Planos
+        type: object
+        list:
+          collapsible:
+            summary: '{nome} - {preco}'
+        fields:
+          - { name: nome, label: Nome do plano, type: string, required: true }
+          - { name: preco, label: Preço, description: 'Exemplo: R$ 99,90', type: string, required: true }
+          - { name: periodo, label: Período, description: 'Exemplo: por mês', type: string }
+          - { name: itens, label: O que inclui, type: string, list: true }
+      - name: endereco
+        label: Endereço
+        type: object
+        fields:
+          - { name: rua, label: Rua e número, type: string }
+          - { name: bairro, label: Bairro, type: string }
+          - { name: cidade, label: Cidade e estado, type: string }
+          - { name: mapa, label: Link do Google Maps, description: Precisa começar com https://. Vazio não aparece no site., type: string }
+      - name: horarios
+        label: Horários
+        type: object
+        list:
+          collapsible:
+            summary: '{dias} - {horas}'
+        fields:
+          - { name: dias, label: Dias, description: 'Exemplo: Segunda a sexta', type: string, required: true }
+          - { name: horas, label: Horário, description: 'Exemplo: 6h às 22h', type: string, required: true }
+      - name: redes
+        label: Redes sociais
+        type: object
+        list:
+          collapsible:
+            summary: '{nome}'
+        fields:
+          - { name: nome, label: Rede, description: 'Exemplo: Instagram', type: string, required: true }
+          - { name: link, label: Link do perfil, description: Precisa começar com https://, type: string, required: true }
