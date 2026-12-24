@@ -1,12 +1,10 @@
 const CONTATO = typeof CONFIG === 'undefined' ? {} : CONFIG;
 
 function mostrarFeedback(sucesso, texto) {
-  const feedbackDiv = document.getElementById('feedback-message');
-  feedbackDiv.style.display = 'block';
-  feedbackDiv.style.backgroundColor = sucesso ? '#d4edda' : '#f8d7da';
-  feedbackDiv.style.color = sucesso ? '#155724' : '#721c24';
-  feedbackDiv.style.border = sucesso ? '1px solid #c3e6cb' : '1px solid #f5c6cb';
-  feedbackDiv.textContent = texto;
+  const feedback = document.getElementById('feedback-message');
+  feedback.className = sucesso ? 'sucesso' : 'erro';
+  feedback.textContent = texto;
+  feedback.hidden = false;
 }
 
 async function enviarEmail(event) {
@@ -23,7 +21,7 @@ async function enviarEmail(event) {
 
   btn.disabled = true;
   btn.value = 'Enviando...';
-  document.getElementById('feedback-message').style.display = 'none';
+  document.getElementById('feedback-message').hidden = true;
 
   try {
     const resposta = await fetch(`https://formsubmit.co/ajax/${CONTATO.CONTACT_EMAIL}`, {
@@ -55,21 +53,8 @@ async function enviarEmail(event) {
     mostrarFeedback(false, '✗ Não foi possível enviar. Tente novamente mais tarde.');
   } finally {
     btn.disabled = false;
-    btn.value = 'Enviar';
+    btn.value = 'Enviar mensagem';
   }
-}
-
-function definirMenu(aberto) {
-  document.querySelector('.alternador').classList.toggle('active', aberto);
-  document.querySelector('.barra-navegacao ol').classList.toggle('active', aberto);
-}
-
-function alternadorBarra() {
-  definirMenu(!document.querySelector('.alternador').classList.contains('active'));
-}
-
-function fecharMenu() {
-  definirMenu(false);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -81,8 +66,4 @@ document.addEventListener('DOMContentLoaded', function() {
       link.hidden = false;
     });
   }
-
-  window.addEventListener('scroll', function() {
-    document.querySelector('.barra-navegacao').classList.toggle('sticky', window.scrollY > 50);
-  });
 });

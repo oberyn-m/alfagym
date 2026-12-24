@@ -8,7 +8,7 @@ Website da Academia Alfa Gym construído com HTML, CSS e JavaScript.
 - **Formulário de Contato** - Envio de emails via FormSubmit
 - **WhatsApp Flutuante** - Botão de contato direto via WhatsApp
 - **Smooth Scrolling** - Navegação suave entre seções
-- **Menu Hamburger** - Menu responsivo para dispositivos móveis
+- **Identidade própria** - Símbolo, cores e tipografia (Archivo) da marca
 
 ## 📋 Pré-requisitos
 
@@ -72,21 +72,21 @@ alfa-gym/
 │   ├── workout1-6.jpg
 │   ├── trainer1-4.jpg
 │   ├── diet1-6.jpg
-│   ├── hero.jpg e sobre.jpg (Unsplash)
-│   ├── menubar.jpg
-│   └── close.png
+│   ├── hero.jpg e sobre.jpg
+│   └── icone.svg       # Símbolo da marca
 └── README.md               # Este arquivo
 ```
 
 ## 🎨 Personalizações
 
-### Mudar Cor Primária
+### Mudar as Cores
 
 Edite `style.css`:
 
 ```css
 :root {
-  --prime: #FBBA00;  /* Altere para sua cor desejada */
+  --ferro: #141212;    /* fundos escuros e textos */
+  --anilha: #d3200f;   /* cor de destaque */
 }
 ```
 
@@ -96,4 +96,4 @@ Desenvolvido com ❤️ por [Isaac Matos](https://github.com/oberyn-m).
 
 ---
 
-**Última atualização:** 22 de fevereiro de 2026
+**Última atualização:** 24 de dezembro de 2026

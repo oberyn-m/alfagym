@@ -3,327 +3,226 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💪</text></svg>" />
-  <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Alfa Gym: treinos, treinadores e dicas de dieta para a sua evolução.">
   <title>Alfa Gym</title>
+  <meta name="description" content="Alfa Gym: treinos, treinadores e dicas de dieta para a sua evolução.">
+  <meta name="theme-color" content="#141212">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="barra-navegacao">
-    <a href="#" class="logo">A<b>G</b>.</a>
-    <button type="button" class="alternador" onclick="alternadorBarra();" aria-label="Abrir ou fechar o menu"></button>
-    <ol>
-      <li><a href="#inicio" onclick="fecharMenu();">Início</a></li>
-      <li><a href="#sobre" onclick="fecharMenu();">sobre</a></li>
-      <li><a href="#instrucoes" onclick="fecharMenu();">instruções</a></li>
-      <li><a href="#treinadores" onclick="fecharMenu();">treinadores</a></li>
-      <li><a href="#dieta" onclick="fecharMenu();">dieta</a></li>
-      <li><a href="#contato" onclick="fecharMenu();">contato</a></li>
-    </ol>
-  </div>
+  <header class="topo">
+    <a href="#inicio" class="marca" aria-label="Alfa Gym, início">
+      <svg width="66" height="44" viewBox="0 0 120 80" aria-hidden="true"><path d="M34 76 60 10 86 76" fill="none" stroke="#fff" stroke-width="14"/><path d="M2 50H118" stroke="#e5281a" stroke-width="7"/><path d="M12 30V70M108 30V70" stroke="#e5281a" stroke-width="9"/><path d="M23 38V62M97 38V62" stroke="#e5281a" stroke-width="6"/></svg>
+      Alfa Gym
+    </a>
+    <nav aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#treinos">Treinos</a>
+      <a href="#treinadores">Treinadores</a>
+      <a href="#dieta">Dieta</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
 
-  <section id="inicio" class="inicio visualizacao">
-    <div class="destaque">
-      <h3>Sinta o poder com</h3>
-      <h1>Alfa <b>Gym</b></h1>
-      <p class="linha">
-        Descubra o poder transformador do treinamento regular. Na Alfa Gym, proporcionamos um ambiente completo para sua evolução física e mental. Aumente sua resistência, ganhe força, melhore sua flexibilidade e construa um corpo mais saudável. Com nossos profissionais experientes e instalações modernas, você alcançará seus objetivos mais rápido. O treino não é apenas exercício - é um investimento em sua saúde, confiança e qualidade de vida.
-      </p>
-      <button class="entrar" onclick="document.getElementById('sobre').scrollIntoView({behavior: 'smooth'});">
-        Saiba Mais
-      </button>
-    </div>
-    <div class="foto-inicio"></div>
-  </section>
-
-  <section id="sobre" class="sobre visualizacao">
-    <div class="principal">
-      <h2><span>S</span>obre</h2>
-      <h6>Conheça a Academia Alfa Gym, seu destino para transformação e saúde</h6>
-    </div>
-    <div class="conteudo">
-      <div class="coluna">
-        <p><b>A</b> Academia Alfa Gym é dedicada a transformar vidas através do exercício físico e bem-estar holístico.</p>
-        <p>Com mais de uma década de experiência, oferecemos programas personalizados para todos os níveis de condicionamento físico.</p>
-        <p>Nossa equipe de treinadores certificados trabalha incansavelmente para ajudar você a atingir seus objetivos.</p>
-        <p>Contamos com equipamentos de última geração, aulas diversificadas e um ambiente acolhedor que motiva seu progresso diário.</p>
-        <p>Na Alfa Gym, você não é apenas um membro - você faz parte de uma comunidade que se preocupa com seu sucesso e bem-estar.</p>
-      </div>
-      <div class="coluna">
-        <div class="caixa">
-          <img loading="lazy" src="./images/sobre.jpg" alt="Salão de treino da academia com bancos, barras e equipamentos">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="instrucoes" class="instrucoes visualizacao">
-    <div class="principal">
-      <h2><span>I</span>nstruções</h2>
-      <h6>Conheça as técnicas corretas para maximizar seus resultados na academia</h6>
-    </div>
-
-    <div class="conteudo">
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/workout1.jpg" alt="Corrida na Esteira">
-        </div>
-        <div class="titulo">
-          Corrida na Esteira
-        </div>
-        <p>Comece com aquecimento de 5 minutos e aumente gradualmente a velocidade. Mantenha uma postura ereta e respire de forma constante para melhorar sua resistência cardiovascular.</p>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/workout2.jpg" alt="Levantamento Terra">
-        </div>
-        <div class="titulo">
-          Levantamento Terra
-        </div>
-        <p>Exercício fundamental que trabalha múltiplos grupos musculares. Manter as costas retas, dobrar os joelhos e puxar o peso com força controlada para ganhar força geral.</p>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/workout3.jpg" alt="Agachamento">
-        </div>
-        <div class="titulo">
-          Agachamento
-        </div>
-        <p>Desça controladamente dobrando os joelhos, mantendo o peito erguido e o peso nos calcanhares. Agachamentos fortalecem pernas e glúteos, aumentando sua potência funcional.</p>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/workout4.jpg" alt="Flexão com Halteres">
-        </div>
-        <div class="titulo">
-          Flexão com Halteres
-        </div>
-        <p>Segure halteres ao lado do corpo e flexione os cotovelos, subindo os pesos em movimento controlado. Excelente para fortalecer braços, ombros e tórax com resistência adicional.</p>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/workout5.jpg" alt="Ondulação de Corda">
-        </div>
-        <div class="titulo">
-          Ondulação de Corda
-        </div>
-        <p>Segure as duas extremidades da corda e balance-a em movimentos ondulatórios. Exercício de cross-fit intenso que trabalha core, braços e melhora resistência, queimando muitas calorias.</p>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/workout6.jpg" alt="Abdominal">
-        </div>
-        <div class="titulo">
-          Abdominal
-        </div>
-        <p>Deite-se e levante o tórax em direção aos joelhos, contraindo o abdômen. Trabalhe este exercício regularmente para desenvolver núcleo forte e definir seus músculos abdominais.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="treinadores" class="treinadores visualizacao">
-    <div class="principal">
-      <h2><span>T</span>reinadores</h2>
-      <h6>Conheça nossos profissionais certificados e especializados em suas áreas</h6>
-    </div>
-
-    <div class="conteudo">
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/trainer1.jpg" alt="Carlos - Treinador de Box">
-        </div>
-        <div class="trainer-header">
-          <div class="trainer-name">Carlos - Treinador de Box</div>
-          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre treinamentos de Box na Alfa Gym" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" class="trainer-whatsapp">
-            <i class="fa fa-whatsapp"></i>
-          </a>
-        </div>
-        <div class="trainer-description">
-          <p>Especialista em técnicas de combate com mais de 10 anos de experiência. Transformo cada sessão em desafio que impulsiona seus limites.</p>
-        </div>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/trainer2.jpg" alt="Rafael - Treinador de Box">
-        </div>
-        <div class="trainer-header">
-          <div class="trainer-name">Rafael - Treinador de Box</div>
-          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre treinamentos de Box na Alfa Gym" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" class="trainer-whatsapp">
-            <i class="fa fa-whatsapp"></i>
-          </a>
-        </div>
-        <div class="trainer-description">
-          <p>Campeão de Box que prepara atletas para competições. Dedicado a forjar campeões dentro e fora do ringue.</p>
-        </div>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/trainer3.jpg" alt="Lucas - Treinador de Fisioterapia">
-        </div>
-        <div class="trainer-header">
-          <div class="trainer-name">Lucas - Treinador de Fisioterapia</div>
-          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre fisioterapia e recuperação na Alfa Gym" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" class="trainer-whatsapp">
-            <i class="fa fa-whatsapp"></i>
-          </a>
-        </div>
-        <div class="trainer-description">
-          <p>Fisioterapeuta certificado que previne lesões e acelera recuperação. Seu bem-estar integral é minha prioridade máxima.</p>
-        </div>
-      </div>
-
-      <div class="quadro">
-        <div class="caixa">
-          <img loading="lazy" src="./images/trainer4.jpg" alt="Felipe - Treinador de Musculação">
-        </div>
-        <div class="trainer-header">
-          <div class="trainer-name">Felipe - Treinador de Musculação</div>
-          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre musculação e ganho de massa na Alfa Gym" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" class="trainer-whatsapp">
-            <i class="fa fa-whatsapp"></i>
-          </a>
-        </div>
-        <div class="trainer-description">
-          <p>Mestre em hipertrofia e ganho de massa muscular. Com metodologia comprovada, construo corpos de sonho com eficiência.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="dieta" class="dieta visualizacao">
-    <div class="principal">
-      <h2><span>D</span>ieta</h2>
-      <h6>Nutrientes essenciais para potencializar seus ganhos e resultados na academia</h6>
-    </div>
-    <div class="conteudo">
-      <div class="linha">
-        <div class="coluna">
-          <div class="cabecalho">Frango Cozido</div>
-          <p>
-            O frango cozido é uma excelente fonte de proteína magra, essencial para a construção e reparação muscular após os treinos. Rica em aminoácidos, essa proteína de alta qualidade auxilia na recuperação muscular e ganho de massa magra. Além disso, é baixa em gorduras, sendo perfeita para quem busca definir o corpo mantendo a saúde. Incorpore frango cozido em suas refeições diárias para potencializar seus resultados na academia e melhorar sua composição corporal.
-          </p>
-        </div>
-        <div class="coluna">
-          <div class="caixas">
-            <img loading="lazy" src="./images/diet1.jpg" alt="Frango Cozido">
+  <main>
+    <section id="inicio" class="inicio">
+      <img src="images/hero.jpg" alt="Atleta agachado com a barra carregada nas costas" fetchpriority="high">
+      <div class="chamada">
+        <h1>Sinta o<br>poder</h1>
+        <div class="apoio">
+          <p>Ganhe força, resistência e flexibilidade com profissionais experientes e um espaço completo para treinar.</p>
+          <div class="acoes">
+            <a href="#contato" class="botao">Quero treinar</a>
+            <a href="#sobre" class="botao vazado">Conhecer a academia</a>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="linha">
-        <div class="coluna">
-          <div class="cabecalho">Pão Com Salada</div>
-          <p>
-            Uma combinação nutritiva que oferece carboidratos complexos e fibras essenciais para manter níveis de energia durante o treino. O pão fornece energia rápida, enquanto a salada oferece vitaminas, minerais e antioxidantes para recuperação e saúde geral. Esta refeição equilibrada é ideal para o almoço de quem treina intensamente. Os nutrientes presentes ajudam a reduzir fadiga muscular e aceleram a recuperação pós-treino, mantendo você forte e saudável.
-          </p>
-        </div>
-        <div class="coluna">
-          <div class="caixas">
-            <img loading="lazy" src="./images/diet2.jpg" alt="Pão Com Salada">
-          </div>
-        </div>
+    <section id="sobre" class="sobre">
+      <div class="texto">
+        <h2>Aqui você faz parte de uma comunidade</h2>
+        <p>Com mais de uma década de experiência, oferecemos programas personalizados para todos os níveis de condicionamento.</p>
+        <p>Treinadores certificados, equipamentos de última geração e aulas diversificadas, em um ambiente acolhedor que motiva seu progresso diário.</p>
       </div>
+      <img loading="lazy" src="images/sobre.jpg" alt="Salão de treino com barras, anilhas e bancos">
+    </section>
 
-      <div class="linha">
-        <div class="coluna">
-          <div class="cabecalho">Frutas Secas</div>
-          <p>
-            Frutas secas são densas em nutrientes, oferecendo energia concentrada, fibras e gorduras saudáveis que favorecem recuperação muscular. Ricas em antioxidantes, auxiliam na redução da inflamação causada pelo exercício intenso. São perfeitas como lanche entre refeições, fornecendo energia rápida para seus treinos. Incorpore frutas secas em sua dieta para aproveitar os máximos ganhos nutricionais e melhorar significativamente sua performance física na academia.
-          </p>
-        </div>
-        <div class="coluna ">
-          <div class="caixas">
-            <img loading="lazy" src="./images/diet3.jpg" alt="Frutas Secas">
-          </div>
-        </div>
+    <section id="treinos" class="faixa">
+      <h2>Treine com a técnica certa</h2>
+      <p class="resumo">Seis exercícios para começar bem e aproveitar melhor cada repetição.</p>
+      <div class="treinos">
+        <article>
+          <img loading="lazy" src="images/workout1.jpg" alt="Corrida na esteira">
+          <h3>Corrida na esteira</h3>
+          <p class="foco">Resistência cardiovascular</p>
+          <p>Aqueça por 5 minutos e aumente a velocidade aos poucos. Postura ereta e respiração constante.</p>
+        </article>
+        <article>
+          <img loading="lazy" src="images/workout2.jpg" alt="Levantamento terra">
+          <h3>Levantamento terra</h3>
+          <p class="foco">Força geral</p>
+          <p>Costas retas, joelhos dobrados e puxada com força controlada.</p>
+        </article>
+        <article>
+          <img loading="lazy" src="images/workout3.jpg" alt="Agachamento">
+          <h3>Agachamento</h3>
+          <p class="foco">Pernas e glúteos</p>
+          <p>Desça com controle, peito erguido e peso nos calcanhares.</p>
+        </article>
+        <article>
+          <img loading="lazy" src="images/workout4.jpg" alt="Flexão com halteres">
+          <h3>Flexão com halteres</h3>
+          <p class="foco">Braços, ombros e tórax</p>
+          <p>Flexione os cotovelos e suba os pesos em movimento controlado.</p>
+        </article>
+        <article>
+          <img loading="lazy" src="images/workout5.jpg" alt="Ondulação de corda">
+          <h3>Ondulação de corda</h3>
+          <p class="foco">Core e resistência</p>
+          <p>Segure as duas pontas e balance em ondas. Intenso e ótimo para queimar calorias.</p>
+        </article>
+        <article>
+          <img loading="lazy" src="images/workout6.jpg" alt="Abdominal">
+          <h3>Abdominal</h3>
+          <p class="foco">Abdômen</p>
+          <p>Leve o tórax em direção aos joelhos, contraindo o abdômen.</p>
+        </article>
       </div>
+    </section>
 
-      <div class="linha">
-        <div class="coluna">
-          <div class="cabecalho">Frutas Saudáveis</div>
-          <p>
-            Frutas frescas são fundamentais para qualquer dieta de quem treina, oferecendo vitaminas, minerais e hidratação essenciais. Bananas, maçãs e laranjas fornecem carboidratos naturais que recarregam suas energias e melhoram a recuperação. Ricas em antioxidantes, protegem suas células contra danos do exercício intenso. Consumir frutas regularmente potencializa ganhos de músculo, acelera recuperação e contribui para uma saúde ótima e longevidade.
-          </p>
-        </div>
-        <div class="coluna">
-          <div class="caixas">
-            <img loading="lazy" src="./images/diet4.jpg" alt="Frutas Saudáveis">
+    <section id="treinadores" class="faixa escura">
+      <h2>Quem treina com você</h2>
+      <div class="equipe">
+        <article>
+          <img loading="lazy" src="images/trainer1.jpg" alt="Aula com Carlos, Boxe" style="object-position: 100% 50%">
+          <div class="placa">
+            <h3>Carlos</h3>
+            <span>Boxe</span>
           </div>
-        </div>
-      </div>
-
-      <div class="linha">
-        <div class="coluna">
-          <div class="cabecalho">Suco Fresco</div>
-          <p>
-            Sucos frescos fornecem energia imediata e hidratação vital para o desempenho durante treinos. Carregados de vitaminas e minerais, ajudam na recuperação pós-exercício e reposição de eletrólitos. São ideais para consumir após a academia, acelerando o processo de recuperação muscular e reposição de energia. Incorpore sucos naturais em sua rotina para potencializar resultados, melhorar disposição e fortalecer seu sistema imunológico.
-          </p>
-        </div>
-        <div class="coluna">
-          <div class="caixas">
-            <img loading="lazy" src="./images/diet5.jpg" alt="Suco Fresco">
+          <p>Especialista em técnicas de combate, com mais de 10 anos de experiência.</p>
+          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre treinamentos de Boxe na Alfa Gym" target="_blank" rel="noopener">Falar com Carlos</a>
+        </article>
+        <article>
+          <img loading="lazy" src="images/trainer2.jpg" alt="Aula com Rafael, Boxe" style="object-position: 30% 50%">
+          <div class="placa">
+            <h3>Rafael</h3>
+            <span>Boxe</span>
           </div>
-        </div>
-      </div>
-
-      <div class="linha">
-        <div class="coluna">
-          <div class="cabecalho">Proteínas</div>
-          <p>
-            Proteínas são o pilar fundamental para quem treina, essenciais para construir e reparar músculo após exercícios intensos. Elas fornecem aminoácidos que sintetizam novo tecido muscular, aumentando força e resistência. Fontes variadas como carnes magras, ovos e lácteos garantem todos os nutrientes necessários. Consumir proteínas adequadamente acelera recuperação, aumenta massa muscular, melhora disposição e garante resultados ótimos em seus treinos na academia.
-          </p>
-        </div>
-        <div class="coluna">
-          <div class="caixas">
-            <img loading="lazy" src="./images/diet6.jpg" alt="Proteínas">
+          <p>Campeão de boxe que prepara atletas para competições.</p>
+          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre treinamentos de Boxe na Alfa Gym" target="_blank" rel="noopener">Falar com Rafael</a>
+        </article>
+        <article>
+          <img loading="lazy" src="images/trainer3.jpg" alt="Aula com Lucas, Fisioterapia" style="object-position: 10% 50%">
+          <div class="placa">
+            <h3>Lucas</h3>
+            <span>Fisioterapia</span>
           </div>
-        </div>
+          <p>Fisioterapeuta certificado. Previne lesões e acelera a recuperação.</p>
+          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre fisioterapia e recuperação na Alfa Gym" target="_blank" rel="noopener">Falar com Lucas</a>
+        </article>
+        <article>
+          <img loading="lazy" src="images/trainer4.jpg" alt="Aula com Felipe, Musculação" style="object-position: 80% 50%">
+          <div class="placa">
+            <h3>Felipe</h3>
+            <span>Musculação</span>
+          </div>
+          <p>Especialista em hipertrofia e ganho de massa muscular.</p>
+          <a hidden data-whatsapp="Olá, gostaria de saber mais sobre musculação e ganho de massa na Alfa Gym" target="_blank" rel="noopener">Falar com Felipe</a>
+        </article>
       </div>
-    </div>
+    </section>
 
-  </section>
+    <section id="dieta" class="faixa">
+      <h2>O treino continua no prato</h2>
+      <p class="resumo">Alimentos que ajudam na energia, na recuperação e no ganho de massa.</p>
+      <div class="dieta">
+        <article>
+          <img loading="lazy" src="images/diet1.jpg" alt="">
+          <div>
+            <h3>Frango cozido</h3>
+            <p>Proteína magra para construir e reparar os músculos.</p>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="images/diet2.jpg" alt="">
+          <div>
+            <h3>Pão com salada</h3>
+            <p>Carboidratos e fibras para manter a energia.</p>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="images/diet3.jpg" alt="">
+          <div>
+            <h3>Frutas secas</h3>
+            <p>Energia concentrada para o lanche entre refeições.</p>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="images/diet4.jpg" alt="">
+          <div>
+            <h3>Frutas frescas</h3>
+            <p>Vitaminas, minerais e hidratação.</p>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="images/diet5.jpg" alt="">
+          <div>
+            <h3>Suco fresco</h3>
+            <p>Hidratação e energia para depois do treino.</p>
+          </div>
+        </article>
+        <article>
+          <img loading="lazy" src="images/diet6.jpg" alt="">
+          <div>
+            <h3>Proteínas</h3>
+            <p>Carnes magras, ovos e lácteos para ganhar força.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-  <section id="contato" class="contato visualizacao">
-    <div class="principal">
-      <h2><span>C</span>ontato</h2>
-      <h6>Entre em contato conosco e esclareça todas as suas dúvidas sobre a Alfa Gym</h6>
-    </div>
+    <section id="contato" class="faixa vermelha">
+      <div class="contato">
+        <div class="convite">
+          <h2>Bora começar?</h2>
+          <p>Mande sua dúvida pelo formulário ou chame no WhatsApp. A gente ajuda você a escolher o treino certo.</p>
+        </div>
+        <form id="formulario-contato" onsubmit="enviarEmail(event)">
+          <label>Nome
+            <input type="text" id="nome" autocomplete="name" required>
+          </label>
+          <label>Telefone com DDD (11 dígitos)
+            <input type="tel" id="numero" autocomplete="tel-national" pattern="[0-9]{11}" title="Digite só os 11 números: DDD + 9 + telefone. Exemplo: 73981050000" required>
+          </label>
+          <label>E-mail
+            <input type="email" id="email" autocomplete="email" required>
+          </label>
+          <label>Mensagem
+            <textarea id="mensagem" rows="4" required></textarea>
+          </label>
+          <input type="submit" value="Enviar mensagem" class="btn">
+          <div id="feedback-message" role="status" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
 
-    <div class="conteudo">
-      <form id="formulario-contato" onsubmit="enviarEmail(event)">
-        <input type="text" id="nome" placeholder="Nome" required>
-        <input type="tel" id="numero" placeholder="Telefone (11 dígitos)" pattern="[0-9]{11}" title="Digite seu telefone com 11 dígitos (DDD + 9 + telefone). Exemplo: 73981050000" required>
-        <input type="email" id="email" placeholder="Email" required>
-        <textarea id="mensagem" placeholder="Escreva sua mensagem aqui!" rows="5" required></textarea>
-        <br>
-        <input type="submit" value="Enviar" class="btn">
-        <div id="feedback-message" style="display: none; margin-top: 15px; padding: 12px; border-radius: 4px; text-align: center; font-weight: 600;"></div>
-      </form>
-      <div class="bgimg"></div>
-    </div>
-  </section>
-
-  <section class="rodape">
-    &copy; copyright <a href="https://github.com/oberyn-m" target="_blank">IM-Dev</a> <span id="year" style="color: #fff;"></span> | Todos os Direitos Reservados
-  </section>
+  <footer>
+    <svg width="96" height="64" viewBox="0 0 120 80" role="img" aria-label="Alfa Gym"><path d="M34 76 60 10 86 76" fill="none" stroke="#fff" stroke-width="14"/><path d="M2 50H118" stroke="#e5281a" stroke-width="7"/><path d="M12 30V70M108 30V70" stroke="#e5281a" stroke-width="9"/><path d="M23 38V62M97 38V62" stroke="#e5281a" stroke-width="6"/></svg>
+    <span>&copy; <span id="year"></span> Alfa Gym. Site por <a href="https://github.com/oberyn-m" target="_blank" rel="noopener">IM-Dev</a>.</span>
+  </footer>
 
   <a hidden data-whatsapp="Olá, vim através do site e gostaria de mais informações sobre a Alfa Gym" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" class="whatsapp-flutuante">
-    <i class="fa fa-whatsapp"></i>
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>
   </a>
 
-  <!-- FormSubmit para envio de email -->
   <script src="config.js"></script>
   <script src="script.js"></script>
 
