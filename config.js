@@ -3,7 +3,7 @@
 // formulário avisa que está indisponível, em vez de fingir que enviou.
 const CONFIG = {
   // E-mail que recebe as mensagens do formulário (via FormSubmit)
-  CONTACT_EMAIL: '',
+  CONTACT_EMAIL: 'isaachavester@gmail.com',
   // Só números, com 55 + DDD. Exemplo: 55DDDNUMERO
-  WHATSAPP: ''
+  WHATSAPP: '5573982581380'
 };
