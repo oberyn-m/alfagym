@@ -10,6 +10,10 @@
   scroll-behavior: smooth;
 }
 
+[hidden]{
+  display: none !important;
+}
+
 :root{
   --prime: #FBBA00;
 }
@@ -21,7 +25,8 @@ body{
 .barra-navegacao{
   width: 100%;
   display: flex;
-  position: relative;
+  position: sticky;
+  top: 0;
   padding: 30px 120px;
   background-color: transparent;
   justify-content: space-between;
@@ -67,7 +72,7 @@ ol li {
 }
 
 ol li a{
-  font-size: 20px;;
+  font-size: 20px;
   font-weight: 500;
   text-decoration: none;
   text-transform: capitalize;
@@ -288,7 +293,7 @@ span{
   border-radius: 8px;
 }
 
-.instrucoes .conteudo .quadro .caixa .titulo{
+.instrucoes .conteudo .quadro .titulo{
   color: var(--prime);
   padding: 5px 0;
 }
@@ -405,10 +410,6 @@ span{
   justify-content: center;
 }
 
-.dieta .conteudo .linha:nth-child(odd) .a{
-  order: 2;
-}
-
 .dieta .conteudo .linha .coluna{
   position: relative;
   width: 600px;
@@ -449,7 +450,7 @@ span{
 .contato .conteudo form{
   margin: auto 0;
   width: 400px;
-  height: 580px;
+  min-height: 580px;
   padding: 20px;
   background: #fff;
   box-shadow: 0 10px 15px rgba(0,0,0,0.5);
@@ -565,10 +566,13 @@ span{
   line-height: 1;
 }
 
+.alternador{
+  display: none;
+}
+
 @media screen and (max-width: 900px){
   .barra-navegacao{
     padding: 0 60px;
-    position: relative;
   }
 
   .barra-navegacao ol{
@@ -601,6 +605,8 @@ span{
   }
 
   .barra-navegacao .alternador{
+    display: block;
+    border: 0;
     height: 25px;
     width: 25px;
     margin: auto 0;
@@ -685,10 +691,6 @@ span{
 
   .dieta .conteudo .linha .coluna{
     width: 100%;
-  }
-
-  .dieta .conteudo .linha:nth-child(add) .a{
-    order: 0;
   }
 
   .dieta .conteudo .linha .coluna .cabecalho{

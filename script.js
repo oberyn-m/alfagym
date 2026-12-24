@@ -1,96 +1,88 @@
-if (typeof CONFIG === 'undefined') {
-  console.error('Erro: arquivo config.js não foi carregado. Crie config.js baseado em config.example.js');
+const CONTATO = typeof CONFIG === 'undefined' ? {} : CONFIG;
+
+function mostrarFeedback(sucesso, texto) {
+  const feedbackDiv = document.getElementById('feedback-message');
+  feedbackDiv.style.display = 'block';
+  feedbackDiv.style.backgroundColor = sucesso ? '#d4edda' : '#f8d7da';
+  feedbackDiv.style.color = sucesso ? '#155724' : '#721c24';
+  feedbackDiv.style.border = sucesso ? '1px solid #c3e6cb' : '1px solid #f5c6cb';
+  feedbackDiv.textContent = texto;
 }
 
-const CONTACT_EMAIL = CONFIG?.CONTACT_EMAIL || 'email-nao-configurado@exemplo.com';
-
-function enviarEmail(event) {
+async function enviarEmail(event) {
   event.preventDefault();
-  
-  const nome = document.getElementById('nome').value;
-  const numero = document.getElementById('numero').value;
-  const email = document.getElementById('email').value;
-  const mensagem = document.getElementById('mensagem').value;
-  
-  const btn = document.querySelector('.btn');
-  const feedbackDiv = document.getElementById('feedback-message');
-  
+
+  if (!CONTATO.CONTACT_EMAIL) {
+    mostrarFeedback(false, 'O formulário está temporariamente indisponível. Sua mensagem não foi enviada.');
+    return;
+  }
+
+  const formulario = document.getElementById('formulario-contato');
+  const btn = formulario.querySelector('.btn');
+  const valor = id => document.getElementById(id).value;
+
   btn.disabled = true;
   btn.value = 'Enviando...';
-  feedbackDiv.style.display = 'none';
-  
-  fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify({
-      'Nome': nome,
-      'Telefone': numero,
-      'Email': email,
-      'Mensagem': mensagem,
-      '_template': 'table',
-      '_subject': 'Novo Contato - Alfa Gym'
-    })
-  })
-  .then(response => response.json())
-  .then(data => {
-    feedbackDiv.style.display = 'block';
-    feedbackDiv.style.backgroundColor = '#d4edda';
-    feedbackDiv.style.color = '#155724';
-    feedbackDiv.style.border = '1px solid #c3e6cb';
-    feedbackDiv.textContent = '✓ E-mail enviado com sucesso! Entraremos em contato em breve.';
-    
-    document.getElementById('formulario-contato').reset();
+  document.getElementById('feedback-message').style.display = 'none';
+
+  try {
+    const resposta = await fetch(`https://formsubmit.co/ajax/${CONTATO.CONTACT_EMAIL}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        'Nome': valor('nome'),
+        'Telefone': valor('numero'),
+        'Email': valor('email'),
+        'Mensagem': valor('mensagem'),
+        '_template': 'table',
+        '_subject': 'Novo Contato - Alfa Gym'
+      })
+    });
+    const dados = await resposta.json();
+
+    // O FormSubmit pode responder 200 com success "false" (ex.: e-mail não ativado)
+    if (!resposta.ok || String(dados.success) !== 'true') {
+      throw new Error(dados.message || `HTTP ${resposta.status}`);
+    }
+
+    mostrarFeedback(true, '✓ E-mail enviado com sucesso! Entraremos em contato em breve.');
+    formulario.reset();
+  } catch (erro) {
+    console.error('Falha ao enviar o formulário:', erro);
+    mostrarFeedback(false, '✗ Não foi possível enviar. Tente novamente mais tarde.');
+  } finally {
     btn.disabled = false;
     btn.value = 'Enviar';
-    
-    setTimeout(() => {
-      feedbackDiv.style.display = 'none';
-    }, 5000);
-  })
-  .catch(error => {
-    feedbackDiv.style.display = 'block';
-    feedbackDiv.style.backgroundColor = '#f8d7da';
-    feedbackDiv.style.color = '#721c24';
-    feedbackDiv.style.border = '1px solid #f5c6cb';
-    feedbackDiv.textContent = '✗ Erro ao enviar. Tente novamente mais tarde.';
-    
-    btn.disabled = false;
-    btn.value = 'Enviar';
-    
-    setTimeout(() => {
-      feedbackDiv.style.display = 'none';
-    }, 5000);
-  });
+  }
 }
 
-// Função global para alternar barra de navegação
-window.alternadorBarra = function() {
-  const alternadorbarranavegacao = document.querySelector('.alternador');
-  const opcoes = document.querySelector('ol');
-  
-  console.log('alternadorBarra chamado', {alternadorbarranavegacao, opcoes});
-  
-  if (alternadorbarranavegacao && opcoes) {
-    alternadorbarranavegacao.classList.toggle("active");
-    opcoes.classList.toggle("active");
-    console.log('Classes alternadas com sucesso');
-  } else {
-    console.error('Elementos não encontrados na página');
-  }
-};
+function definirMenu(aberto) {
+  document.querySelector('.alternador').classList.toggle('active', aberto);
+  document.querySelector('.barra-navegacao ol').classList.toggle('active', aberto);
+}
+
+function alternadorBarra() {
+  definirMenu(!document.querySelector('.alternador').classList.contains('active'));
+}
+
+function fecharMenu() {
+  definirMenu(false);
+}
 
 document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('year').textContent = new Date().getFullYear();
-  
-  window.addEventListener('scroll', function(){
-    const barranavegacao = document.querySelector('.barra-navegacao');
-    if (barranavegacao) {
-      barranavegacao.classList.toggle("sticky", window.scrollY > 50);
-    }
+
+  if (CONTATO.WHATSAPP) {
+    document.querySelectorAll('[data-whatsapp]').forEach(function(link) {
+      link.href = `https://wa.me/${CONTATO.WHATSAPP}?text=${encodeURIComponent(link.dataset.whatsapp)}`;
+      link.hidden = false;
+    });
+  }
+
+  window.addEventListener('scroll', function() {
+    document.querySelector('.barra-navegacao').classList.toggle('sticky', window.scrollY > 50);
   });
-  
-  console.log('Script carregado com sucesso');
 });

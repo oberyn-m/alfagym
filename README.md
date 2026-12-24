@@ -20,29 +20,22 @@ Website da Academia Alfa Gym construído com HTML, CSS e JavaScript.
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/alfa-gym.git
-cd alfa-gym
+git clone https://github.com/oberyn-m/alfagym.git
+cd alfagym
 ```
 
-### 2. Configurar arquivo de config
+### 2. Preencher os contatos
 
-1. Copie o arquivo `config.example.js` para `config.js`:
-
-```bash
-# Windows (PowerShell)
-Copy-Item config.example.js config.js
-
-# Linux/Mac
-cp config.example.js config.js
-```
-
-2. Edite o arquivo `config.js` com suas informações:
+Edite o arquivo `config.js` com o e-mail e o WhatsApp da academia:
 
 ```javascript
 const CONFIG = {
-  CONTACT_EMAIL: 'seu-email@exemplo.com'
+  CONTACT_EMAIL: 'seu-email@exemplo.com',
+  WHATSAPP: '55DDDNUMERO'
 };
 ```
+
+Enquanto os campos estiverem vazios, os botões de WhatsApp ficam ocultos e o formulário avisa que está indisponível.
 
 ### 3. Abrir o site
 
@@ -74,9 +67,7 @@ alfa-gym/
 ├── index.html              # Arquivo HTML principal
 ├── style.css               # Estilos CSS
 ├── script.js               # JavaScript
-├── config.js               # Configuração (NÃO commitar)
-├── config.example.js       # Exemplo de configuração (commitar)
-├── .gitignore              # Arquivos a ignorar no Git
+├── config.js               # Contatos (e-mail e WhatsApp)
 ├── images/                 # Imagens do projeto
 │   ├── workout1-6.jpg
 │   ├── trainer1-4.jpg

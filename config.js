@@ -1,5 +1,9 @@
-// config.js - Configuração da aplicação
-
+// Contatos da academia. Preencha os dois campos e publique.
+// Enquanto estiverem vazios, os botões de WhatsApp ficam ocultos e o
+// formulário avisa que está indisponível, em vez de fingir que enviou.
 const CONFIG = {
-  CONTACT_EMAIL: 'seu-email@exemplo.com'
+  // E-mail que recebe as mensagens do formulário (via FormSubmit)
+  CONTACT_EMAIL: '',
+  // Só números, com 55 + DDD. Exemplo: 55DDDNUMERO
+  WHATSAPP: ''
 };
