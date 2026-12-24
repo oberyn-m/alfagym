@@ -26,6 +26,8 @@
       <a href="#treinos">Treinos</a>
       <a href="#treinadores">Treinadores</a>
       <a href="#dieta">Dieta</a>
+      <a href="#planos" hidden>Planos</a>
+      <a href="#visite" hidden>Onde fica</a>
       <a href="#contato">Contato</a>
     </nav>
   </header>
@@ -188,6 +190,34 @@
       </div>
     </section>
 
+    <!-- Planos e Visite são preenchidos por dados.js a partir de dados.json.
+         Ficam ocultos enquanto não houver dados. -->
+    <section id="planos" class="faixa escura" hidden>
+      <h2>Escolha seu plano</h2>
+      <p class="exemplo" hidden>Valores ilustrativos</p>
+      <div class="planos"></div>
+    </section>
+
+    <section id="visite" class="faixa" hidden>
+      <h2>Venha treinar</h2>
+      <p class="exemplo" hidden>Informações ilustrativas</p>
+      <div class="visite">
+        <div id="endereco" hidden>
+          <h3>Endereço</h3>
+          <address></address>
+          <a hidden target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+        <div id="horarios" hidden>
+          <h3>Horários</h3>
+          <dl></dl>
+        </div>
+        <div id="redes" hidden>
+          <h3>Redes sociais</h3>
+          <ul></ul>
+        </div>
+      </div>
+    </section>
+
     <section id="contato" class="faixa vermelha">
       <div class="contato">
         <div class="convite">
@@ -225,6 +255,7 @@
 
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="dados.js"></script>
 
 </body>
 

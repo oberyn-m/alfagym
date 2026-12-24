@@ -57,13 +57,17 @@ async function enviarEmail(event) {
   }
 }
 
+function ativarWhatsapp(raiz) {
+  if (!CONTATO.WHATSAPP) return;
+
+  raiz.querySelectorAll('[data-whatsapp]').forEach(function(link) {
+    link.href = `https://wa.me/${CONTATO.WHATSAPP}?text=${encodeURIComponent(link.dataset.whatsapp)}`;
+    link.hidden = false;
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  if (CONTATO.WHATSAPP) {
-    document.querySelectorAll('[data-whatsapp]').forEach(function(link) {
-      link.href = `https://wa.me/${CONTATO.WHATSAPP}?text=${encodeURIComponent(link.dataset.whatsapp)}`;
-      link.hidden = false;
-    });
-  }
+  ativarWhatsapp(document);
 });

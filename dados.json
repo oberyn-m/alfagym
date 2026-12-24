@@ -1,0 +1,35 @@
+{
+  "ilustrativo": true,
+  "planos": [
+    {
+      "nome": "Mensal",
+      "preco": "R$ 00,00",
+      "periodo": "por mês",
+      "itens": ["Benefício a definir", "Benefício a definir"]
+    },
+    {
+      "nome": "Trimestral",
+      "preco": "R$ 00,00",
+      "periodo": "por mês",
+      "itens": ["Benefício a definir", "Benefício a definir"]
+    },
+    {
+      "nome": "Anual",
+      "preco": "R$ 00,00",
+      "periodo": "por mês",
+      "itens": ["Benefício a definir", "Benefício a definir"]
+    }
+  ],
+  "endereco": {
+    "rua": "Rua Exemplo, 000",
+    "bairro": "Bairro",
+    "cidade": "Cidade - UF",
+    "mapa": ""
+  },
+  "horarios": [
+    { "dias": "Segunda a sexta", "horas": "00h às 00h" },
+    { "dias": "Sábado", "horas": "00h às 00h" },
+    { "dias": "Domingos e feriados", "horas": "A definir" }
+  ],
+  "redes": []
+}
